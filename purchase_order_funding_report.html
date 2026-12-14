@@ -32,6 +32,20 @@
     a { color: #075c7a; }
     .invoice-table { max-width: 900px; }
     .small { font-size: .9rem; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; padding: 0; list-style: none; font-size: .9rem; }
+    .chart-legend li { display: flex; align-items: center; gap: .4rem; }
+    .swatch { width: .8rem; height: .8rem; display: inline-block; border-radius: 2px; }
+    .po-1 { fill: #17637b; background: #17637b; }
+    .po-2 { fill: #b65b20; background: #b65b20; }
+    .po-3 { fill: #7a4191; background: #7a4191; }
+    .po-4 { fill: #26734d; background: #26734d; }
+    .po-5 { fill: #a53349; background: #a53349; }
+    .chart-wrap { overflow-x: auto; }
+    .spend-chart { display: block; width: 100%; min-width: 700px; height: auto; }
+    .spend-chart text { fill: #294754; font: 14px system-ui, sans-serif; }
+    .spend-chart .gridline { stroke: #d5dfe3; stroke-width: 1; }
+    .monthly-details { margin-top: .75rem; }
+    .monthly-details summary { cursor: pointer; color: #075c7a; font-weight: 600; }
     @media print { body { background: white; } main { padding: 1rem 0; } section, .card { break-inside: avoid; } }
   </style>
 </head>
@@ -69,6 +83,72 @@
       <p class="small muted">Increases are summed per order; unused funding on one order is not assumed to be available to another.</p>
       <div class="note"><strong>Priority:</strong> PO-26003 is already $4,200 over its authorized amount. Its $11,000 recommended increase includes that existing overage and the projected remaining spend; it is not an additional $4,200 on top.</div>
       <p>PO-26004 is projected to finish just $250 within its limit. Monitor it closely even though it is not flagged.</p>
+    </section>
+    <section>
+      <h2>Invoice spend by month</h2>
+      <p>Approved invoices by invoice month and purchase order, in USD. December includes invoices through December 14; months without invoices show $0.</p>
+      <ul class="chart-legend" aria-label="Purchase order colors">
+        <li><span class="swatch po-1" aria-hidden="true"></span>PO-26001</li>
+        <li><span class="swatch po-2" aria-hidden="true"></span>PO-26002</li>
+        <li><span class="swatch po-3" aria-hidden="true"></span>PO-26003</li>
+        <li><span class="swatch po-4" aria-hidden="true"></span>PO-26004</li>
+        <li><span class="swatch po-5" aria-hidden="true"></span>PO-26005</li>
+      </ul>
+      <div class="chart-wrap">
+        <svg class="spend-chart" viewBox="0 0 1000 280" role="img" aria-labelledby="spend-chart-title spend-chart-description">
+          <title id="spend-chart-title">2026 monthly invoice spend by purchase order</title>
+          <desc id="spend-chart-description">Grouped bars show monthly invoice amounts for each purchase order, from zero to fifty thousand dollars. Exact amounts are in the monthly values table below.</desc>
+          <line class="gridline" x1="62" y1="40" x2="990" y2="40"/>
+          <line class="gridline" x1="62" y1="140" x2="990" y2="140"/>
+          <line class="gridline" x1="62" y1="240" x2="990" y2="240"/>
+          <text x="54" y="45" text-anchor="end">$50k</text>
+          <text x="54" y="145" text-anchor="end">$25k</text>
+          <text x="54" y="245" text-anchor="end">$0</text>
+          <rect class="po-1" data-po="PO-26001" data-month="2026-02" data-amount="30000.00" x="145" y="120" width="10" height="120"><title>PO-26001, February: $30,000</title></rect>
+          <rect class="po-1" data-po="PO-26001" data-month="2026-06" data-amount="36000.00" x="445" y="96" width="10" height="144"><title>PO-26001, June: $36,000</title></rect>
+          <rect class="po-1" data-po="PO-26001" data-month="2026-11" data-amount="38400.00" x="820" y="86.4" width="10" height="153.6"><title>PO-26001, November: $38,400</title></rect>
+          <rect class="po-2" data-po="PO-26002" data-month="2026-02" data-amount="22000.00" x="156" y="152" width="10" height="88"><title>PO-26002, February: $22,000</title></rect>
+          <rect class="po-2" data-po="PO-26002" data-month="2026-07" data-amount="23000.00" x="531" y="148" width="10" height="92"><title>PO-26002, July: $23,000</title></rect>
+          <rect class="po-2" data-po="PO-26002" data-month="2026-12" data-amount="24600.00" x="906" y="141.6" width="10" height="98.4"><title>PO-26002, December: $24,600</title></rect>
+          <rect class="po-3" data-po="PO-26003" data-month="2026-03" data-amount="46000.00" x="242" y="56" width="10" height="184"><title>PO-26003, March: $46,000</title></rect>
+          <rect class="po-3" data-po="PO-26003" data-month="2026-07" data-amount="48000.00" x="542" y="48" width="10" height="192"><title>PO-26003, July: $48,000</title></rect>
+          <rect class="po-3" data-po="PO-26003" data-month="2026-12" data-amount="45200.00" x="917" y="59.2" width="10" height="180.8"><title>PO-26003, December: $45,200</title></rect>
+          <rect class="po-4" data-po="PO-26004" data-month="2026-02" data-amount="17000.00" x="178" y="172" width="10" height="68"><title>PO-26004, February: $17,000</title></rect>
+          <rect class="po-4" data-po="PO-26004" data-month="2026-08" data-amount="17200.00" x="628" y="171.2" width="10" height="68.8"><title>PO-26004, August: $17,200</title></rect>
+          <rect class="po-4" data-po="PO-26004" data-month="2026-12" data-amount="18000.00" x="928" y="168" width="10" height="72"><title>PO-26004, December: $18,000</title></rect>
+          <rect class="po-5" data-po="PO-26005" data-month="2026-03" data-amount="28000.00" x="264" y="128" width="10" height="112"><title>PO-26005, March: $28,000</title></rect>
+          <rect class="po-5" data-po="PO-26005" data-month="2026-08" data-amount="29000.00" x="639" y="124" width="10" height="116"><title>PO-26005, August: $29,000</title></rect>
+          <rect class="po-5" data-po="PO-26005" data-month="2026-11" data-amount="30000.00" x="864" y="120" width="10" height="120"><title>PO-26005, November: $30,000</title></rect>
+          <text x="97.5" y="266" text-anchor="middle">Jan</text><text x="172.5" y="266" text-anchor="middle">Feb</text>
+          <text x="247.5" y="266" text-anchor="middle">Mar</text><text x="322.5" y="266" text-anchor="middle">Apr</text>
+          <text x="397.5" y="266" text-anchor="middle">May</text><text x="472.5" y="266" text-anchor="middle">Jun</text>
+          <text x="547.5" y="266" text-anchor="middle">Jul</text><text x="622.5" y="266" text-anchor="middle">Aug</text>
+          <text x="697.5" y="266" text-anchor="middle">Sep</text><text x="772.5" y="266" text-anchor="middle">Oct</text>
+          <text x="847.5" y="266" text-anchor="middle">Nov</text><text x="922.5" y="266" text-anchor="middle">Dec</text>
+        </svg>
+      </div>
+      <details class="monthly-details">
+        <summary>View monthly values</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Month</th><th scope="col" class="num">PO-26001</th><th scope="col" class="num">PO-26002</th><th scope="col" class="num">PO-26003</th><th scope="col" class="num">PO-26004</th><th scope="col" class="num">PO-26005</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Jan</th><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr>
+              <tr><th scope="row">Feb</th><td class="num">$30,000</td><td class="num">$22,000</td><td class="num">$0</td><td class="num">$17,000</td><td class="num">$0</td></tr>
+              <tr><th scope="row">Mar</th><td class="num">$0</td><td class="num">$0</td><td class="num">$46,000</td><td class="num">$0</td><td class="num">$28,000</td></tr>
+              <tr><th scope="row">Apr</th><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr>
+              <tr><th scope="row">May</th><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr>
+              <tr><th scope="row">Jun</th><td class="num">$36,000</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr>
+              <tr><th scope="row">Jul</th><td class="num">$0</td><td class="num">$23,000</td><td class="num">$48,000</td><td class="num">$0</td><td class="num">$0</td></tr>
+              <tr><th scope="row">Aug</th><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$17,200</td><td class="num">$29,000</td></tr>
+              <tr><th scope="row">Sep</th><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr>
+              <tr><th scope="row">Oct</th><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr>
+              <tr><th scope="row">Nov</th><td class="num">$38,400</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$30,000</td></tr>
+              <tr><th scope="row">Dec</th><td class="num">$0</td><td class="num">$24,600</td><td class="num">$45,200</td><td class="num">$18,000</td><td class="num">$0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
     </section>
     <section>
       <h2>How the forecast works</h2>
