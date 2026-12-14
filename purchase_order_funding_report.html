@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Purchase order funding report | 2026</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #172a3a; background: #eef2f4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.5; }
+    main { max-width: 1200px; margin: auto; padding: 2rem 1.5rem 4rem; }
+    header { background: #173c4a; color: white; padding: 2rem 1.5rem; }
+    header > div { max-width: 1152px; margin: auto; }
+    h1 { margin: .25rem 0; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.15; }
+    h2 { margin: 0 0 .75rem; font-size: 1.3rem; }
+    p { margin: .5rem 0; }
+    .eyebrow { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .75rem; margin: 1.5rem 0; }
+    .card, section { background: white; border: 1px solid #d5dfe3; border-radius: .5rem; }
+    .card { padding: 1rem; }
+    .card strong { display: block; font-size: 1.5rem; }
+    .card span, .muted { color: #465e6a; }
+    section { padding: 1.3rem; margin: 1rem 0; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+    th, td { padding: .65rem .6rem; border-bottom: 1px solid #e0e7e9; text-align: left; vertical-align: top; }
+    th { background: #f0f5f6; color: #294754; }
+    td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .risk { color: #8a2c15; font-weight: 700; }
+    .ok { color: #135d48; font-weight: 700; }
+    .note { border: 1px solid #e6c891; border-radius: .4rem; background: #fff8eb; padding: .8rem 1rem; margin: 1rem 0; }
+    a { color: #075c7a; }
+    .invoice-table { max-width: 900px; }
+    .small { font-size: .9rem; }
+    @media print { body { background: white; } main { padding: 1rem 0; } section, .card { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="eyebrow">Power plant operations &middot; fictional example</div>
+      <h1>Purchase order funding outlook</h1>
+      <p>A snapshot of approved invoice spending and projected year-end funding needs, as of December 14, 2026.</p>
+    </div>
+  </header>
+  <main>
+    <div class="cards" aria-label="Summary">
+      <div class="card"><span>Purchase orders at risk</span><strong>3 of 5</strong></div>
+      <div class="card"><span>Invoiced to date</span><strong>$452,400</strong></div>
+      <div class="card"><span>Projected 2026 spend</span><strong>$474,500</strong></div>
+      <div class="card"><span>Total recommended increases</span><strong>$13,750</strong></div>
+    </div>
+    <section>
+      <h2>Funding by purchase order</h2>
+      <p>Each order has one line. A negative remaining balance means invoices already exceed the authorized amount. An order is flagged when projected annual spending is greater than its funding.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">PO / vendor</th><th scope="col" class="num">Authorized</th><th scope="col" class="num">Invoiced</th><th scope="col" class="num">Remaining now</th><th scope="col" class="num">Projected year-end spend</th><th scope="col">Outlook</th><th scope="col" class="num">Recommended increase</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">PO-26001<br><span class="muted">North Ridge Industrial Services</span></th><td class="num">$108,000.00</td><td class="num">$104,400.00</td><td class="num">$3,600.00</td><td class="num">$109,500.00</td><td class="risk">At risk</td><td class="num">$1,500.00</td></tr>
+            <tr><th scope="row">PO-26002<br><span class="muted">Clearwater Process Supply</span></th><td class="num">$80,000.00</td><td class="num">$69,600.00</td><td class="num">$10,400.00</td><td class="num">$73,000.00</td><td class="ok">Within funding</td><td class="num">$0.00</td></tr>
+            <tr><th scope="row">PO-26003<br><span class="muted">Ironwood Valve Works</span></th><td class="num">$135,000.00</td><td class="num">$139,200.00</td><td class="num">-$4,200.00</td><td class="num">$146,000.00</td><td class="risk">Already over</td><td class="num">$11,000.00</td></tr>
+            <tr><th scope="row">PO-26004<br><span class="muted">Silverline Instrumentation</span></th><td class="num">$55,000.00</td><td class="num">$52,200.00</td><td class="num">$2,800.00</td><td class="num">$54,750.00</td><td class="ok">Within funding</td><td class="num">$0.00</td></tr>
+            <tr><th scope="row">PO-26005<br><span class="muted">Blue Mesa Safety Supply</span></th><td class="num">$90,000.00</td><td class="num">$87,000.00</td><td class="num">$3,000.00</td><td class="num">$91,250.00</td><td class="risk">At risk</td><td class="num">$1,250.00</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Total</th><td class="num">$468,000.00</td><td class="num">$452,400.00</td><td class="num">$15,600.00</td><td class="num">$474,500.00</td><td></td><td class="num">$13,750.00</td></tr></tfoot>
+        </table>
+      </div>
+      <p class="small muted">Increases are summed per order; unused funding on one order is not assumed to be available to another.</p>
+      <div class="note"><strong>Priority:</strong> PO-26003 is already $4,200 over its authorized amount. Its $11,000 recommended increase includes that existing overage and the projected remaining spend; it is not an additional $4,200 on top.</div>
+      <p>PO-26004 is projected to finish just $250 within its limit. Monitor it closely even though it is not flagged.</p>
+    </section>
+    <section>
+      <h2>How the forecast works</h2>
+      <ol>
+        <li><strong>Add invoices:</strong> total approved invoice amounts linked to each PO and line, including invoices dated December 14.</li>
+        <li><strong>Find today's balance:</strong> subtract invoices to date from the authorized line amount.</li>
+        <li><strong>Estimate year-end spending:</strong> divide invoices to date by the 348 days from January 1 through December 14, inclusive, then multiply by the 365 days in 2026. This assumes the same average daily rate for the remaining 17 days.</li>
+        <li><strong>Recommend funding:</strong> subtract the authorized amount from the projected annual spend. If the result is positive, round it up to the nearest cent; otherwise recommend $0. No contingency is included.</li>
+      </ol>
+      <p><strong>Example:</strong> PO-26001: $104,400 &divide; 348 &times; 365 = $109,500 projected spend. $109,500 &minus; $108,000 authorized = <strong>$1,500 recommended increase</strong>.</p>
+      <p class="small muted">This is an invoice-only, straight-line estimate, not a payment or cash-flow forecast. It excludes outstanding commitments, seasonal changes, and future planned work. Invoice amounts are treated as the amounts charged to the PO; no tax or fees are added. All amounts are USD.</p>
+    </section>
+    <section>
+      <h2>Invoice detail</h2>
+      <p>These 15 fictional invoices support the totals above.</p>
+      <div class="table-wrap">
+        <table class="invoice-table">
+          <thead><tr><th scope="col">PO</th><th scope="col">Invoice</th><th scope="col">Invoice date</th><th scope="col" class="num">Amount</th></tr></thead>
+          <tbody>
+            <tr><td>PO-26001</td><td>INV-26001</td><td>2026-02-05</td><td class="num">$30,000.00</td></tr>
+            <tr><td>PO-26001</td><td>INV-26002</td><td>2026-06-18</td><td class="num">$36,000.00</td></tr>
+            <tr><td>PO-26001</td><td>INV-26003</td><td>2026-11-20</td><td class="num">$38,400.00</td></tr>
+            <tr><td>PO-26002</td><td>INV-26004</td><td>2026-02-12</td><td class="num">$22,000.00</td></tr>
+            <tr><td>PO-26002</td><td>INV-26005</td><td>2026-07-07</td><td class="num">$23,000.00</td></tr>
+            <tr><td>PO-26002</td><td>INV-26006</td><td>2026-12-01</td><td class="num">$24,600.00</td></tr>
+            <tr><td>PO-26003</td><td>INV-26007</td><td>2026-03-03</td><td class="num">$46,000.00</td></tr>
+            <tr><td>PO-26003</td><td>INV-26008</td><td>2026-07-22</td><td class="num">$48,000.00</td></tr>
+            <tr><td>PO-26003</td><td>INV-26009</td><td>2026-12-10</td><td class="num">$45,200.00</td></tr>
+            <tr><td>PO-26004</td><td>INV-26010</td><td>2026-02-20</td><td class="num">$17,000.00</td></tr>
+            <tr><td>PO-26004</td><td>INV-26011</td><td>2026-08-03</td><td class="num">$17,200.00</td></tr>
+            <tr><td>PO-26004</td><td>INV-26012</td><td>2026-12-14</td><td class="num">$18,000.00</td></tr>
+            <tr><td>PO-26005</td><td>INV-26013</td><td>2026-03-16</td><td class="num">$28,000.00</td></tr>
+            <tr><td>PO-26005</td><td>INV-26014</td><td>2026-08-24</td><td class="num">$29,000.00</td></tr>
+            <tr><td>PO-26005</td><td>INV-26015</td><td>2026-11-30</td><td class="num">$30,000.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section>
+      <h2>Source files and limitations</h2>
+      <p><a href="purchase_order_lines.csv">Purchase order lines CSV</a> &middot; <a href="vendor_invoices.csv">Vendor invoices CSV</a></p>
+      <p>All vendors, invoices, amounts, and orders are fictional. The columns are illustrative of Maximo-style exports, not a guarantee of your Maximo configuration's exact export format.</p>
+      <p>This report is a static snapshot. Editing either CSV will not automatically update the report.</p>
+    </section>
+  </main>
+</body>
+</html>

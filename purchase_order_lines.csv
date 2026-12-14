@@ -1,0 +1,6 @@
+PONUM,POLINENUM,VENDOR,DESCRIPTION,ORDERQTY,UNITCOST,LINECOST,CURRENCYCODE,STATUS
+PO-26001,1,North Ridge Industrial Services,Turbine inspection and maintenance,1,108000.00,108000.00,USD,APPR
+PO-26002,1,Clearwater Process Supply,Water treatment chemicals,1,80000.00,80000.00,USD,APPR
+PO-26003,1,Ironwood Valve Works,Valve repair and replacement,1,135000.00,135000.00,USD,APPR
+PO-26004,1,Silverline Instrumentation,Instrument calibration services,1,55000.00,55000.00,USD,APPR
+PO-26005,1,Blue Mesa Safety Supply,Plant safety equipment,1,90000.00,90000.00,USD,APPR

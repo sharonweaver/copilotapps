@@ -1,0 +1,16 @@
+INVOICENUM,PONUM,POLINENUM,VENDOR,INVOICEDATE,DESCRIPTION,INVOICEAMOUNT,CURRENCYCODE,STATUS
+INV-26001,PO-26001,1,North Ridge Industrial Services,2026-02-05,Turbine inspection,30000.00,USD,APPR
+INV-26002,PO-26001,1,North Ridge Industrial Services,2026-06-18,Turbine maintenance,36000.00,USD,APPR
+INV-26003,PO-26001,1,North Ridge Industrial Services,2026-11-20,Turbine maintenance,38400.00,USD,APPR
+INV-26004,PO-26002,1,Clearwater Process Supply,2026-02-12,Water treatment chemicals,22000.00,USD,APPR
+INV-26005,PO-26002,1,Clearwater Process Supply,2026-07-07,Water treatment chemicals,23000.00,USD,APPR
+INV-26006,PO-26002,1,Clearwater Process Supply,2026-12-01,Water treatment chemicals,24600.00,USD,APPR
+INV-26007,PO-26003,1,Ironwood Valve Works,2026-03-03,Valve repairs,46000.00,USD,APPR
+INV-26008,PO-26003,1,Ironwood Valve Works,2026-07-22,Replacement valves,48000.00,USD,APPR
+INV-26009,PO-26003,1,Ironwood Valve Works,2026-12-10,Valve repairs,45200.00,USD,APPR
+INV-26010,PO-26004,1,Silverline Instrumentation,2026-02-20,Instrument calibration,17000.00,USD,APPR
+INV-26011,PO-26004,1,Silverline Instrumentation,2026-08-03,Instrument calibration,17200.00,USD,APPR
+INV-26012,PO-26004,1,Silverline Instrumentation,2026-12-14,Instrument calibration,18000.00,USD,APPR
+INV-26013,PO-26005,1,Blue Mesa Safety Supply,2026-03-16,Protective equipment,28000.00,USD,APPR
+INV-26014,PO-26005,1,Blue Mesa Safety Supply,2026-08-24,Plant safety equipment,29000.00,USD,APPR
+INV-26015,PO-26005,1,Blue Mesa Safety Supply,2026-11-30,Plant safety equipment,30000.00,USD,APPR
